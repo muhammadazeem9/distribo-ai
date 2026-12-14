@@ -9,7 +9,7 @@ from app.core.config import settings
 from app.core.logging_config import setup_logging
 from app.core.exception_handlers import register_exception_handlers
 from app.db.dependencies import get_db
-
+from fastapi.middleware.cors import CORSMiddleware
 
 setup_logging()
 
@@ -22,6 +22,13 @@ app = FastAPI(
     debug=settings.DEBUG,
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 register_exception_handlers(app)
 
 # API versioning
